@@ -239,7 +239,7 @@ const open=()=>{if(opened)return;opened=true;music(true);top0();ready.then(()=>{
 $('env').onclick=open;
 $('rs').onclick=()=>{$('err').textContent='';$('dlg').showModal()};$('x').onclick=()=>$('dlg').close();
 $('send').onclick=e=>{const n=$('gname').value.trim();if(!n){e.preventDefault();$('err').textContent='Please enter your name.';$('gname').focus();return}
- $('err').textContent='';const yes=$('gatt').selectedIndex==0;$('send').href=`https://wa.me/${C.whatsapp}?text=`+encodeURIComponent(`RSVP: ${C.event} of ${C.groom}\nName: ${n}\n${$('gatt').value}${yes?'\nGuests: '+$('gnum').value:''}${$('gmsg').value.trim()?'\n'+$('gmsg').value.trim():''}`)};
+ $('err').textContent='';const yes=$('gatt').selectedIndex==0;$('send').href=`https://wa.me/${C.whatsapp}?text=`+encodeURIComponent(`RSVP: ${C.event} of ${C.groom}\nName: ${n}\n${$('gatt').value}${$('gmsg').value.trim()?'\n'+$('gmsg').value.trim():''}`)};
 $('send').href='https://wa.me/'+C.whatsapp;
 const F=document.fonts;let lw=0;
 let started,ready=new Promise(r=>started=r);const all=()=>{lw=innerWidth;if(!opened)envelope();load('petal','lake','arch','bl','br','dr','dl','rose','sealb','venue').then(()=>{scene();rest();started()})};
